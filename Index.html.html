@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LEGACY ELITES | Official Esports Organization</title>
+  <meta name="description" content="Official website of Legacy Elites — Romanian Counter-Strike 2 and Rocket League esports organization." />
+  <link rel="icon" type="image/png" href="Legacy_Elites_new-removebg-preview.png" />
+
+  <!-- Google Fonts: Rajdhani & Teko for NAVI-style sharp condensed esports display, Inter for clean UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Rajdhani:wght@600;700&family=Teko:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: {
+              950: '#050505',
+              900: '#0D0D0F',
+              850: '#121318',
+              800: '#181A20',
+              700: '#222630'
+            },
+            gold: {
+              300: '#FAD663',
+              400: '#F5C73B',
+              500: '#EAB325',
+              600: '#C89B1E',
+              700: '#9A7512'
+            },
+            silver: {
+              100: '#FFFFFF',
+              200: '#F3F4F6',
+              400: '#9CA3AF'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Rajdhani', 'sans-serif'],
+            condensed: ['Teko', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --gold-primary: #EAB325;
+      --obsidian-bg: #050505;
+      --card-bg: #121318;
+    }
+
+    body {
+      background-color: #050505;
+      color: #F3F4F6;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* NAVI-Inspired Angular Clip Paths */
+    .clip-angle-sm {
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 12px 100%, 0 calc(100% - 12px));
+    }
+    .clip-angle-md {
+      clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+    }
+    .clip-slant-btn {
+      clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+    }
+
+    /* Jersey-Inspired Fractured Triangle Geometric Pattern */
+    .geo-triangle-bg {
+      background-color: #050505;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23EAB325' stroke-opacity='0.075' stroke-width='1'%3E%3Cpolygon points='0,0 80,25 35,85'/%3E%3Cpolygon points='80,25 160,0 125,75'/%3E%3Cpolygon points='35,85 80,25 125,75'/%3E%3Cpolygon points='0,0 35,85 0,160'/%3E%3Cpolygon points='35,85 95,130 0,160'/%3E%3Cpolygon points='35,85 125,75 95,130'/%3E%3Cpolygon points='125,75 160,0 160,115'/%3E%3Cpolygon points='125,75 160,115 95,130'/%3E%3Cpolygon points='95,130 160,115 160,160'/%3E%3Cpolygon points='0,160 95,130 70,160'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* Page View Fade-In Transition */
+    .page-view {
+      animation: pageFadeIn 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes pageFadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(10px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .gold-glow {
+      box-shadow: 0 0 32px rgba(234, 179, 37, 0.16);
+    }
+    .gold-text-glow {
+      text-shadow: 0 0 24px rgba(234, 179, 37, 0.35);
+    }
+    .player-card {
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .player-card:hover {
+      transform: translateY(-6px);
+      border-color: #EAB325;
+      box-shadow: 0 12px 30px -8px rgba(234, 179, 37, 0.25);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #050505;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #222630;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #EAB325;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-gold-500 selection:text-obsidian-950">
+
+  <!-- ===================================================================== -->
+  <!-- TOP STICKY NAVIGATION (MULTI-PAGE SPA SWITCHER)                       -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-50 bg-obsidian-950/95 backdrop-blur-md border-b border-white/10">
+    <div class="h-1 w-full bg-gradient-to-r from-gold-600 via-gold-400 to-gold-600"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Exact User Transparent Logo + Brand Title -->
+        <a href="#home" onclick="navigateTo('home'); return false;" class="flex items-center gap-3.5 group focus:outline-none">
+          <div class="w-12 h-12 flex items-center justify-center shrink-0">
+            <img
+              src="Legacy_Elites_new-removebg-preview.png"
+              alt="Legacy Elites Official Logo"
+              class="w-12 h-12 object-contain transition-transform duration-300 group-hover:scale-105"
+            />
+          </div>
+          <div class="flex flex-col">
+            <span class="font-display font-bold text-2xl tracking-wider text-white leading-none">
+              LEGACY <span class="text-gold-500">ELITES</span>
+            </span>
+            <span class="text-[10px] font-semibold uppercase tracking-[0.25em] text-silver-400 mt-1">
+              Esports Organization
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Page Navigation Tabs -->
+        <nav class="hidden md:flex items-center gap-7" aria-label="Main Navigation">
+          <a href="#home" data-nav="home" onclick="navigateTo('home'); return false;" class="nav-link font-display font-bold text-lg tracking-wider uppercase py-2 border-b-2 transition-colors text-gold-400 border-gold-500">
+            Home
+          </a>
+          <a href="#news" data-nav="news" onclick="navigateTo('news'); return false;" class="nav-link font-display font-bold text-lg tracking-wider uppercase py-2 border-b-2 transition-colors text-silver-200 border-transparent hover:text-gold-400">
+            News
+          </a>
+          <a href="#teams" data-nav="teams" onclick="navigateTo('teams'); return false;" class="nav-link font-display font-bold text-lg tracking-wider uppercase py-2 border-b-2 transition-colors text-silver-200 border-transparent hover:text-gold-400">
+            Teams
+          </a>
+          <a href="#about" data-nav="about" onclick="navigateTo('about', 'history'); return false;" class="nav-link font-display font-bold text-lg tracking-wider uppercase py-2 border-b-2 transition-colors text-silver-200 border-transparent hover:text-gold-400">
+            About
+          </a>
+          <a href="#about" data-nav="kit" onclick="navigateTo('about', 'kit'); return false;" class="nav-link font-display font-bold text-lg tracking-wider uppercase py-2 border-b-2 transition-colors text-silver-200 border-transparent hover:text-gold-400">
+            Pro Kit
+          </a>
+        </nav>
+
+        <!-- Right Action Button & Mobile Menu Trigger -->
+        <div class="flex items-center gap-3">
+          <a href="#about" onclick="navigateTo('about', 'partners'); return false;" class="hidden sm:inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-display font-bold uppercase tracking-wider text-sm px-5 py-2.5 clip-slant-btn transition-all">
+            <span>Partnerships</span>
+          </a>
+
+          <button id="mobileMenuBtn" aria-label="Open Menu" class="md:hidden p-2.5 rounded bg-obsidian-800 border border-white/10 text-white hover:border-gold-500 transition-colors">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobileMenu" class="hidden md:hidden bg-obsidian-900 border-t border-white/10 px-4 pt-3 pb-6 space-y-2">
+      <a href="#home" onclick="navigateTo('home'); closeMobileMenu(); return false;" class="block px-4 py-3 font-display font-bold text-lg uppercase tracking-wider text-white hover:bg-obsidian-800 hover:text-gold-400 rounded">Home</a>
+      <a href="#news" onclick="navigateTo('news'); closeMobileMenu(); return false;" class="block px-4 py-3 font-display font-bold text-lg uppercase tracking-wider text-white hover:bg-obsidian-800 hover:text-gold-400 rounded">News</a>
+      <a href="#teams" onclick="navigateTo('teams'); closeMobileMenu(); return false;" class="block px-4 py-3 font-display font-bold text-lg uppercase tracking-wider text-white hover:bg-obsidian-800 hover:text-gold-400 rounded">Teams & Rosters</a>
+      <a href="#about" onclick="navigateTo('about', 'history'); closeMobileMenu(); return false;" class="block px-4 py-3 font-display font-bold text-lg uppercase tracking-wider text-white hover:bg-obsidian-800 hover:text-gold-400 rounded">About — History</a>
+      <a href="#about" onclick="navigateTo('about', 'kit'); closeMobileMenu(); return false;" class="block px-4 py-3 font-display font-bold text-lg uppercase tracking-wider text-white hover:bg-obsidian-800 hover:text-gold-400 rounded">About — Official Kit</a>
+      <a href="#about" onclick="navigateTo('about', 'partners'); closeMobileMenu(); return false;" class="block px-4 py-3 font-display font-bold text-lg uppercase tracking-wider text-gold-400 hover:bg-obsidian-800 rounded">About — Partners</a>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN MULTI-PAGE CONTENT CONTAINER                                     -->
+  <!-- ===================================================================== -->
+  <main class="flex-1">
+
+    <!-- =================================================================== -->
+    <!-- PAGE 1: HOME                                                        -->
+    <!-- =================================================================== -->
+    <section id="page-home" class="page-view geo-triangle-bg relative overflow-hidden">
+      <div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[720px] h-[420px] bg-gold-500/10 blur-[130px] pointer-events-none"></div>
+
+      <!-- Hero Showcase -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20 lg:py-24 relative z-10 border-b border-white/10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <!-- Left Hero Copy -->
+          <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 bg-obsidian-800/90 border border-gold-500/30 rounded-sm">
+              <span class="w-2 h-2 rounded-full bg-gold-400 animate-pulse"></span>
+              <span class="font-display font-bold text-xs sm:text-sm uppercase tracking-[0.2em] text-gold-400">
+                Romania • Counter-Strike 2 & Rocket League
+              </span>
+            </div>
+
+            <h1 class="font-condensed font-bold text-6xl sm:text-7xl lg:text-8xl uppercase tracking-tight text-white leading-[0.92]">
+              BUILT FOR <span class="text-gold-500 gold-text-glow">VICTORY.</span><br />
+              CROWNED IN <span class="text-silver-200">LEGACY.</span>
+            </h1>
+
+            <p class="text-silver-400 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+              Welcome to the official headquarters of <strong class="text-white font-semibold">Legacy Elites</strong>—a Romanian amateur esports organization competing across <span class="text-gold-400 font-medium">Counter-Strike 2</span> and <span class="text-gold-400 font-medium">Rocket League</span> with discipline and competitive ambition.
+            </p>
+
+            <!-- Page Navigation CTA Buttons -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+              <button onclick="navigateTo('teams')" class="bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-display font-bold text-lg uppercase tracking-wider px-8 py-3.5 clip-slant-btn transition-all shadow-lg shadow-gold-500/20">
+                Explore Rosters
+              </button>
+              <button onclick="navigateTo('news')" class="bg-obsidian-800 hover:bg-obsidian-700 text-white border border-white/15 hover:border-gold-500/60 font-display font-bold text-lg uppercase tracking-wider px-8 py-3.5 clip-slant-btn transition-all">
+                Latest News
+              </button>
+              <button onclick="navigateTo('about', 'history')" class="bg-obsidian-900 hover:bg-obsidian-800 text-silver-200 border border-white/10 hover:border-gold-500/40 font-display font-bold text-lg uppercase tracking-wider px-7 py-3.5 clip-slant-btn transition-all">
+                About Us
+              </button>
+            </div>
+
+            <!-- Organization Quick Stats -->
+            <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg mx-auto lg:mx-0">
+              <div>
+                <div class="font-condensed font-bold text-3xl sm:text-4xl text-gold-400">3</div>
+                <div class="text-xs uppercase tracking-wider text-silver-400 font-medium">Active Lineups</div>
+              </div>
+              <div>
+                <div class="font-condensed font-bold text-3xl sm:text-4xl text-white">5</div>
+                <div class="text-xs uppercase tracking-wider text-silver-400 font-medium">Core</div>
+              </div>
+              <div>
+                <div class="font-condensed font-bold text-3xl sm:text-4xl text-gold-400">2026</div>
+                <div class="text-xs uppercase tracking-wider text-silver-400 font-medium">Established</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Hero Showcase With Exact User Transparent Logo -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="relative w-72 h-72 sm:w-96 sm:h-96 flex items-center justify-center bg-obsidian-900/90 border border-gold-500/30 clip-angle-md p-8 gold-glow">
+              <div class="absolute top-3 left-3 w-5 h-5 border-t-2 border-l-2 border-gold-500"></div>
+              <div class="absolute bottom-3 right-3 w-5 h-5 border-b-2 border-r-2 border-gold-500"></div>
+
+              <img
+                src="Legacy_Elites_new-removebg-preview.png"
+                alt="Legacy Elites Official Crest"
+                class="w-full h-full object-contain drop-shadow-[0_14px_28px_rgba(234,179,37,0.3)] transition-transform duration-500 hover:scale-105"
+              />
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Home Quick-Access Portal Cards -->
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Card 1: Latest Headline -->
+          <div onclick="navigateTo('news')" class="cursor-pointer group bg-obsidian-850 border border-white/10 hover:border-gold-500 clip-angle-sm p-6 transition-all">
+            <div class="flex items-center justify-between text-xs font-display font-bold uppercase tracking-widest text-gold-400 mb-3">
+              <span>Latest News • Dec 2026</span>
+              <span>→</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-white group-hover:text-gold-400 transition-colors mb-2">
+              Official FACEIT Team Registration Completed
+            </h3>
+            <p class="text-silver-400 text-sm">
+              Legacy Elites officially joins FACEIT in December 2026 to enter structured CS2 qualifiers and tournaments.
+            </p>
+          </div>
+
+          <!-- Card 2: Active Divisions -->
+          <div onclick="navigateTo('teams')" class="cursor-pointer group bg-obsidian-850 border border-white/10 hover:border-gold-500 clip-angle-sm p-6 transition-all">
+            <div class="flex items-center justify-between text-xs font-display font-bold uppercase tracking-widest text-gold-400 mb-3">
+              <span class="flex items-center gap-2">
+                <img src="counter strike logo.png" alt="Counter-Strike 2 Logo" class="w-4 h-4 object-contain" />
+                <img src="rocket league.png" alt="Rocket League Logo" class="w-4 h-4 object-contain" />
+                <span>Teams & Rosters</span>
+              </span>
+              <span>→</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-white group-hover:text-gold-400 transition-colors mb-2">
+              CS2 & Rocket League 2v2 / 3v3 Lineups
+            </h3>
+            <p class="text-silver-400 text-sm">
+              View our full Romanian Counter-Strike 2 five-stack alongside our Rocket League 2v2 and 3v3 squads.
+            </p>
+          </div>
+
+          <!-- Card 3: Pro Kit & History -->
+          <div onclick="navigateTo('about', 'kit')" class="cursor-pointer group bg-obsidian-850 border border-white/10 hover:border-gold-500 clip-angle-sm p-6 transition-all">
+            <div class="flex items-center justify-between text-xs font-display font-bold uppercase tracking-widest text-gold-400 mb-3">
+              <span>Official Apparel</span>
+              <span>→</span>
+            </div>
+            <h3 class="font-display font-bold text-2xl text-white group-hover:text-gold-400 transition-colors mb-2">
+              Legacy Elites 2026 Pro Jersey
+            </h3>
+            <p class="text-silver-400 text-sm">
+              Inspect our official obsidian-and-gold jersey, organization history, and partnership information.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 2: NEWS (DEDICATED PAGE VIEW)                                  -->
+    <!-- =================================================================== -->
+    <section id="page-news" class="page-view hidden py-14 sm:py-20 bg-obsidian-950">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Page Header -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 pb-6 border-b border-white/10">
+          <div>
+            <div class="flex items-center gap-2 text-gold-500 font-display font-bold uppercase tracking-[0.2em] text-sm mb-1">
+              <span class="w-6 h-0.5 bg-gold-500"></span>
+              <span>Press & Announcements</span>
+            </div>
+            <h1 class="font-condensed font-bold text-5xl sm:text-6xl uppercase tracking-tight text-white">
+              ORGANIZATION <span class="text-gold-500">NEWS</span>
+            </h1>
+          </div>
+          <p class="text-silver-400 text-sm max-w-md">
+            Official announcements, tournament recaps, and competitive milestones from Legacy Elites.
+          </p>
+        </div>
+
+        <!-- NAVI-Style Asymmetric News Layout -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <!-- Featured Main Story (December 2026 FACEIT Registration) -->
+          <article
+            onclick="openNewsModal(0)"
+            class="lg:col-span-7 group cursor-pointer bg-obsidian-850 border border-white/10 hover:border-gold-500 clip-angle-md overflow-hidden flex flex-col justify-between transition-all duration-300"
+          >
+            <div class="relative h-64 sm:h-80 bg-black flex items-center justify-center p-6 overflow-hidden border-b border-white/10">
+              <!-- Exact User Black-Background Square Logo File -->
+              <img
+                src="Legacy Elites new.png"
+                alt="Legacy Elites Official FACEIT Announcement"
+                class="h-52 sm:h-64 object-contain relative z-10 transition-transform duration-500 group-hover:scale-105"
+              />
+              <span class="absolute top-4 left-4 z-20 bg-gold-500 text-obsidian-950 font-display font-bold text-xs uppercase tracking-widest px-3 py-1">
+                Featured • December 2026
+              </span>
+            </div>
+
+            <div class="p-6 sm:p-8 flex-1 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center gap-3 text-xs font-semibold uppercase tracking-wider text-gold-400 mb-3">
+                  <span>December 2026</span>
+                  <span>•</span>
+                  <span>Competitive Operations</span>
+                </div>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl text-white group-hover:text-gold-400 transition-colors leading-tight mb-3">
+                  Legacy Elites Officially Registers on FACEIT in December 2026 to Enter Structured Competitive Circuits
+                </h2>
+                <p class="text-silver-400 text-sm sm:text-base leading-relaxed">
+                  Building on our autumn Steam community launch, Legacy Elites has officially registered our team on FACEIT in December 2026, unlocking verified qualifiers, competitive ladders, and upcoming tournaments.
+                </p>
+              </div>
+
+              <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+                <span class="font-display font-bold uppercase tracking-wider text-sm text-gold-400 group-hover:translate-x-1 transition-transform inline-flex items-center gap-2">
+                  Read Full Release
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+                </span>
+                <span class="text-xs text-silver-400 uppercase tracking-wider">FACEIT Official</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Secondary Stories Stack -->
+          <div class="lg:col-span-5 flex flex-col gap-6">
+            <!-- News Card 2: Steam Group (September 2026) -->
+            <article
+              onclick="openNewsModal(3)"
+              class="group cursor-pointer bg-obsidian-850 border border-white/10 hover:border-gold-500 clip-angle-sm p-6 transition-all duration-300 flex-1 flex flex-col justify-between"
+            >
+              <div>
+                <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider mb-2">
+                  <span class="text-gold-400">Community</span>
+                  <span class="text-silver-400">September 2026</span>
+                </div>
+                <h3 class="font-display font-bold text-xl sm:text-2xl text-white group-hover:text-gold-400 transition-colors mb-2">
+                  Official Legacy Elites Steam Group Launched for Supporters
+                </h3>
+                <p class="text-silver-400 text-sm">
+                  Players and supporters can now represent the official Legacy Elites tag on Steam and stay updated on upcoming matches.
+                </p>
+              </div>
+              <div class="mt-4 text-xs font-display font-bold uppercase tracking-wider text-gold-400 flex items-center gap-1.5">
+                <span>Read Article</span>
+                <span>→</span>
+              </div>
+            </article>
+
+            <!-- News Card 3: Rocket League 2v2 & 3v3 -->
+            <article
+              onclick="openNewsModal(2)"
+              class="group cursor-pointer bg-obsidian-850 border border-white/10 hover:border-gold-500 clip-angle-sm p-6 transition-all duration-300 flex-1 flex flex-col justify-between"
+            >
+              <div>
+                <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider mb-2">
+                  <span class="text-gold-400 flex items-center gap-1.5">
+                    <img src="rocket league.png" alt="Rocket League Logo" class="w-4 h-4 object-contain" />
+                    <span>Rocket League</span>
+                  </span>
+                  <span class="text-silver-400">Summer 2026</span>
+                </div>
+                <h3 class="font-display font-bold text-xl sm:text-2xl text-white group-hover:text-gold-400 transition-colors mb-2">
+                  Legacy Elites Expands Into Rocket League With 2v2 & 3v3 Rosters
+                </h3>
+                <p class="text-silver-400 text-sm">
+                  Expanding beyond Counter-Strike, Legacy Elites fields dedicated 2v2 and 3v3 Rocket League lineups for local tournaments.
+                </p>
+              </div>
+              <div class="mt-4 text-xs font-display font-bold uppercase tracking-wider text-gold-400 flex items-center gap-1.5">
+                <span>Read Article</span>
+                <span>→</span>
+              </div>
+            </article>
+
+            <!-- News Card 4: Quantum League CS2 -->
+            <article
+              onclick="openNewsModal(1)"
+              class="group cursor-pointer bg-obsidian-850 border border-white/10 hover:border-gold-500 clip-angle-sm p-6 transition-all duration-300 flex-1 flex flex-col justify-between"
+            >
+              <div>
+                <div class="flex items-center justify-between text-xs font-semibold uppercase tracking-wider mb-2">
+                  <span class="text-gold-400 flex items-center gap-1.5">
+                    <img src="counter strike logo.png" alt="Counter-Strike 2 Logo" class="w-4 h-4 object-contain" />
+                    <span>Counter-Strike 2</span>
+                  </span>
+                  <span class="text-silver-400">Summer 2026</span>
+                </div>
+                <h3 class="font-display font-bold text-xl sm:text-2xl text-white group-hover:text-gold-400 transition-colors mb-2">
+                  Quantum League Group Stage Campaign Marks Our CS2 Debut
+                </h3>
+                <p class="text-silver-400 text-sm">
+                  Our five-man Romanian CS2 squad took to the server in the Quantum League group stages, gaining official tournament experience.
+                </p>
+              </div>
+              <div class="mt-4 text-xs font-display font-bold uppercase tracking-wider text-gold-400 flex items-center gap-1.5">
+                <span>Read Article</span>
+                <span>→</span>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 3: TEAMS & ROSTERS (DEDICATED PAGE VIEW + GITHUB GAME LOGOS)   -->
+    <!-- =================================================================== -->
+    <section id="page-teams" class="page-view hidden py-14 sm:py-20 bg-obsidian-900 geo-triangle-bg">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Page Header & Filter Tabs -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-12 pb-6 border-b border-white/10">
+          <div>
+            <div class="flex items-center gap-2 text-gold-500 font-display font-bold uppercase tracking-[0.2em] text-sm mb-1">
+              <span class="w-6 h-0.5 bg-gold-500"></span>
+              <span>Active Divisions</span>
+            </div>
+            <h1 class="font-condensed font-bold text-5xl sm:text-6xl uppercase tracking-tight text-white">
+              LEGACY ELITES <span class="text-gold-500">ROSTERS</span>
+            </h1>
+          </div>
+
+          <!-- Game Filter Tabs Using Exact GitHub PNG Files -->
+          <div class="flex flex-wrap gap-2.5" role="tablist" aria-label="Esports Divisions">
+            <button
+              onclick="filterTeams('all')"
+              id="tab-all"
+              class="team-filter-btn flex items-center gap-2 px-5 py-3 font-display font-bold uppercase tracking-wider text-sm bg-gold-500 text-obsidian-950 clip-slant-btn transition-all"
+            >
+              <span>All Divisions</span>
+            </button>
+
+            <button
+              onclick="filterTeams('cs2')"
+              id="tab-cs2"
+              class="team-filter-btn flex items-center gap-2.5 px-5 py-3 font-display font-bold uppercase tracking-wider text-sm bg-obsidian-800 text-silver-200 hover:text-gold-400 border border-white/10 clip-slant-btn transition-all"
+            >
+              <img src="counter strike logo.png" alt="Counter-Strike 2 Logo" class="w-5 h-5 object-contain shrink-0" />
+              <span>Counter-Strike 2</span>
+            </button>
+
+            <button
+              onclick="filterTeams('rl2')"
+              id="tab-rl2"
+              class="team-filter-btn flex items-center gap-2.5 px-5 py-3 font-display font-bold uppercase tracking-wider text-sm bg-obsidian-800 text-silver-200 hover:text-gold-400 border border-white/10 clip-slant-btn transition-all"
+            >
+              <img src="rocket league.png" alt="Rocket League Logo" class="w-5 h-5 object-contain shrink-0" />
+              <span>Rocket League 2v2</span>
+            </button>
+
+            <button
+              onclick="filterTeams('rl3')"
+              id="tab-rl3"
+              class="team-filter-btn flex items-center gap-2.5 px-5 py-3 font-display font-bold uppercase tracking-wider text-sm bg-obsidian-800 text-silver-200 hover:text-gold-400 border border-white/10 clip-slant-btn transition-all"
+            >
+              <img src="rocket league.png" alt="Rocket League Logo" class="w-5 h-5 object-contain shrink-0" />
+              <span>Rocket League 3v3</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- DIVISION 1: COUNTER-STRIKE 2                                    -->
+        <!-- =============================================================== -->
+        <div id="division-cs2" class="division-block mb-16">
+          <div class="flex flex-wrap items-center justify-between gap-4 bg-obsidian-850 border-l-4 border-gold-500 px-6 py-4 mb-6">
+            <div class="flex items-center gap-4">
+              <div class="w-14 h-14 rounded bg-obsidian-950 border border-gold-500/40 flex items-center justify-center p-2">
+                <img
+                  src="counter strike logo.png"
+                  alt="Counter-Strike 2 Official Logo"
+                  class="w-full h-full object-contain"
+                />
+              </div>
+              <div>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase tracking-wide">
+                  Counter-Strike 2
+                </h2>
+                <p class="text-xs sm:text-sm text-silver-400 uppercase tracking-wider">
+                  Main Romanian Roster • Official FACEIT Team
+                </p>
+              </div>
+            </div>
+            <span class="px-3.5 py-1 bg-obsidian-950 border border-gold-500/30 text-gold-400 font-display font-bold text-xs uppercase tracking-widest">
+              5 Active Players
+            </span>
+          </div>
+
+          <div id="grid-cs2" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5"></div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- DIVISION 2: ROCKET LEAGUE 2v2                                   -->
+        <!-- =============================================================== -->
+        <div id="division-rl2" class="division-block mb-16">
+          <div class="flex flex-wrap items-center justify-between gap-4 bg-obsidian-850 border-l-4 border-gold-500 px-6 py-4 mb-6">
+            <div class="flex items-center gap-4">
+              <div class="w-14 h-14 rounded bg-obsidian-950 border border-gold-500/40 flex items-center justify-center p-2">
+                <img
+                  src="rocket league.png"
+                  alt="Rocket League Official Logo"
+                  class="w-full h-full object-contain"
+                />
+              </div>
+              <div>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase tracking-wide">
+                  Rocket League <span class="text-gold-400">— 2v2 Division</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-silver-400 uppercase tracking-wider">
+                  Doubles Competitive Squad • Local & Regional Tournaments
+                </p>
+              </div>
+            </div>
+            <span class="px-3.5 py-1 bg-obsidian-950 border border-gold-500/30 text-gold-400 font-display font-bold text-xs uppercase tracking-widest">
+              2 Active Players
+            </span>
+          </div>
+
+          <div id="grid-rl2" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- DIVISION 3: ROCKET LEAGUE 3v3                                   -->
+        <!-- =============================================================== -->
+        <div id="division-rl3" class="division-block">
+          <div class="flex flex-wrap items-center justify-between gap-4 bg-obsidian-850 border-l-4 border-gold-500 px-6 py-4 mb-6">
+            <div class="flex items-center gap-4">
+              <div class="w-14 h-14 rounded bg-obsidian-950 border border-gold-500/40 flex items-center justify-center p-2">
+                <img
+                  src="rocket league.png"
+                  alt="Rocket League Official Logo"
+                  class="w-full h-full object-contain"
+                />
+              </div>
+              <div>
+                <h2 class="font-display font-bold text-2xl sm:text-3xl text-white uppercase tracking-wide">
+                  Rocket League <span class="text-gold-400">— 3v3 Division</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-silver-400 uppercase tracking-wider">
+                  Standard Competitive Trio • Local & Regional Tournaments
+                </p>
+              </div>
+            </div>
+            <span class="px-3.5 py-1 bg-obsidian-950 border border-gold-500/30 text-gold-400 font-display font-bold text-xs uppercase tracking-widest">
+              3 Active Players
+            </span>
+          </div>
+
+          <div id="grid-rl3" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 4: ABOUT (3 SUB-TABS: HISTORY, KIT, PARTNERS)                  -->
+    <!-- =================================================================== -->
+    <section id="page-about" class="page-view hidden py-14 sm:py-20 bg-obsidian-950">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <!-- Page Header & Sub-Tabs Bar -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 pb-6 border-b border-white/10">
+          <div>
+            <div class="flex items-center gap-2 text-gold-500 font-display font-bold uppercase tracking-[0.2em] text-sm mb-1">
+              <span class="w-6 h-0.5 bg-gold-500"></span>
+              <span>Organization Profile</span>
+            </div>
+            <h1 class="font-condensed font-bold text-5xl sm:text-6xl uppercase tracking-tight text-white">
+              ABOUT <span class="text-gold-500">LEGACY ELITES</span>
+            </h1>
+          </div>
+
+          <!-- 3 Sub-Tabs -->
+          <div class="inline-flex bg-obsidian-900 p-1.5 border border-white/10 rounded-sm self-start md:self-auto" role="tablist">
+            <button
+              onclick="switchAboutTab('history')"
+              id="about-btn-history"
+              class="about-tab-btn px-6 py-2.5 font-display font-bold text-base uppercase tracking-wider transition-all bg-gold-500 text-obsidian-950"
+            >
+              History
+            </button>
+            <button
+              onclick="switchAboutTab('kit')"
+              id="about-btn-kit"
+              class="about-tab-btn px-6 py-2.5 font-display font-bold text-base uppercase tracking-wider transition-all text-silver-300 hover:text-white"
+            >
+              Kit
+            </button>
+            <button
+              onclick="switchAboutTab('partners')"
+              id="about-btn-partners"
+              class="about-tab-btn px-6 py-2.5 font-display font-bold text-base uppercase tracking-wider transition-all text-silver-300 hover:text-white"
+            >
+              Partners
+            </button>
+          </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- SUB-TAB 1: HISTORY (FACEIT UPDATED TO DECEMBER 2026)            -->
+        <!-- =============================================================== -->
+        <div id="about-panel-history" class="about-panel">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <!-- Left Narrative Overview Card Using Exact User Logo -->
+            <div class="lg:col-span-5 bg-obsidian-850 border border-white/10 p-8 clip-angle-md">
+              <div class="w-20 h-20 bg-black border border-gold-500/30 flex items-center justify-center p-2 mb-6">
+                <img
+                  src="Legacy Elites new.png"
+                  alt="Legacy Elites Official Logo"
+                  class="w-full h-full object-contain"
+                />
+              </div>
+              <h2 class="font-display font-bold text-3xl text-white uppercase tracking-wide mb-4">
+                The Rise of <span class="text-gold-400">Legacy Elites</span>
+              </h2>
+              <p class="text-silver-300 leading-relaxed mb-4">
+                Founded in Romania in the summer of 2026, <strong class="text-white">Legacy Elites</strong> began as a dedicated Counter-Strike 2 squad united by competitive ambition, teamwork, and a vision to build a lasting esports identity.
+              </p>
+              <p class="text-silver-400 leading-relaxed">
+                From our earliest official group-stage appearances to expanding into Rocket League, launching our Steam community hub, and officially registering on FACEIT in December 2026, every milestone reflects steady, structured progress.
+              </p>
+            </div>
+
+            <!-- Right Vertical Milestone Timeline -->
+            <div class="lg:col-span-7 space-y-6">
+              <!-- Milestone 1 -->
+              <div class="relative pl-8 border-l-2 border-gold-500 bg-obsidian-850/70 p-6 border border-white/10 clip-angle-sm">
+                <span class="absolute -left-[9px] top-7 w-4 h-4 rounded-full bg-gold-500 ring-4 ring-obsidian-950"></span>
+                <div class="text-xs font-bold uppercase tracking-[0.2em] text-gold-400 mb-1">
+                  Summer 2026 • Foundation & CS2 Debut
+                </div>
+                <h3 class="font-display font-bold text-2xl text-white uppercase mb-2">
+                  Creation of Legacy Elites & Quantum League Campaign
+                </h3>
+                <p class="text-silver-300 text-sm sm:text-base leading-relaxed">
+                  Legacy Elites was officially established in the summer of 2026. Shortly after assembling its core Romanian Counter-Strike 2 lineup, the team entered the <strong class="text-white">Quantum League</strong>, competing in the tournament's group stages and gaining valuable official match experience against organized opposition.
+                </p>
+              </div>
+
+              <!-- Milestone 2 -->
+              <div class="relative pl-8 border-l-2 border-gold-500 bg-obsidian-850/70 p-6 border border-white/10 clip-angle-sm">
+                <span class="absolute -left-[9px] top-7 w-4 h-4 rounded-full bg-gold-500 ring-4 ring-obsidian-950"></span>
+                <div class="text-xs font-bold uppercase tracking-[0.2em] text-gold-400 mb-1">
+                  Late Summer 2026 • Multi-Title Expansion
+                </div>
+                <h3 class="font-display font-bold text-2xl text-white uppercase mb-2">
+                  Formation of Rocket League 2v2 & 3v3 Divisions
+                </h3>
+                <p class="text-silver-300 text-sm sm:text-base leading-relaxed">
+                  Building upon the competitive foundation established in Counter-Strike 2, Legacy Elites expanded into <strong class="text-white">Rocket League</strong> by forming dedicated 2v2 and 3v3 rosters. Both lineups actively compete in local and regional Rocket League tournaments under the Legacy Elites banner.
+                </p>
+              </div>
+
+              <!-- Milestone 3 -->
+              <div class="relative pl-8 border-l-2 border-gold-500 bg-obsidian-850/70 p-6 border border-white/10 clip-angle-sm">
+                <span class="absolute -left-[9px] top-7 w-4 h-4 rounded-full bg-gold-500 ring-4 ring-obsidian-950"></span>
+                <div class="text-xs font-bold uppercase tracking-[0.2em] text-gold-400 mb-1">
+                  September 2026 • Community Hub
+                </div>
+                <h3 class="font-display font-bold text-2xl text-white uppercase mb-2">
+                  Launch of the Official Steam Group
+                </h3>
+                <p class="text-silver-300 text-sm sm:text-base leading-relaxed">
+                  In September 2026, Legacy Elites created its official <strong class="text-white">Steam Group</strong>, establishing a unified home for roster members and supporters to connect around match schedules and team announcements.
+                </p>
+              </div>
+
+              <!-- Milestone 4 (December 2026) -->
+              <div class="relative pl-8 border-l-2 border-gold-500 bg-obsidian-850/70 p-6 border border-white/10 clip-angle-sm">
+                <span class="absolute -left-[9px] top-7 w-4 h-4 rounded-full bg-gold-500 ring-4 ring-obsidian-950"></span>
+                <div class="text-xs font-bold uppercase tracking-[0.2em] text-gold-400 mb-1">
+                  December 2026 • Competitive Circuit Entry
+                </div>
+                <h3 class="font-display font-bold text-2xl text-white uppercase mb-2">
+                  Official FACEIT Team Registration
+                </h3>
+                <p class="text-silver-300 text-sm sm:text-base leading-relaxed">
+                  In <strong class="text-gold-400">December 2026</strong>, Legacy Elites completed official team registration on <strong class="text-white">FACEIT</strong>, opening the door to verified qualifiers, structured competitive ladders, and upcoming Counter-Strike 2 tournaments.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- SUB-TAB 2: OFFICIAL KIT (EXACT USER JERSEY FILE image_c142b7.jpg) -->
+        <!-- =============================================================== -->
+        <div id="about-panel-kit" class="about-panel hidden">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center bg-obsidian-850 border border-white/10 p-6 sm:p-10 clip-angle-md">
+            <div class="lg:col-span-6 flex justify-center">
+              <div class="relative w-full max-w-md bg-gradient-to-b from-obsidian-800 to-obsidian-950 border border-gold-500/30 p-6 clip-angle-md flex items-center justify-center">
+                <span class="absolute top-4 left-4 bg-gold-500 text-obsidian-950 font-display font-bold text-xs uppercase tracking-widest px-3 py-1">
+                  2026 Pro Edition
+                </span>
+                <img
+                  src="image_c142b7.jpg"
+                  alt="Legacy Elites Official 2026 Pro Jersey"
+                  class="w-full h-auto max-h-[440px] object-contain rounded drop-shadow-[0_20px_35px_rgba(0,0,0,0.85)]"
+                />
+              </div>
+            </div>
+
+            <div class="lg:col-span-6 space-y-6">
+              <div>
+                <div class="text-gold-400 font-display font-bold uppercase tracking-[0.2em] text-sm mb-1">
+                  Official Team Apparel
+                </div>
+                <h2 class="font-condensed font-bold text-4xl sm:text-5xl text-white uppercase leading-none">
+                  LEGACY ELITES <span class="text-gold-500">PRO KIT '26</span>
+                </h2>
+              </div>
+
+              <p class="text-silver-300 leading-relaxed">
+                Engineered for high-pressure tournament play, the <strong class="text-white">Legacy Elites Official Pro Jersey</strong> combines a deep obsidian base with championship gold structural chevrons and a fractured geometric triangle upper-chest motif.
+              </p>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="bg-obsidian-900 border border-white/10 p-4">
+                  <div class="text-gold-400 font-display font-bold uppercase text-sm tracking-wider">Geometric Armor Pattern</div>
+                  <p class="text-xs text-silver-400 mt-1">Sublimated dark-gold fractured triangle mesh across the chest and shoulders.</p>
+                </div>
+                <div class="bg-obsidian-900 border border-white/10 p-4">
+                  <div class="text-gold-400 font-display font-bold uppercase text-sm tracking-wider">Championship Gold Trim</div>
+                  <p class="text-xs text-silver-400 mt-1">Reinforced gold crew-neck collar with dynamic torso and sleeve chevron stripes.</p>
+                </div>
+                <div class="bg-obsidian-900 border border-white/10 p-4">
+                  <div class="text-gold-400 font-display font-bold uppercase text-sm tracking-wider">Central Crest Placement</div>
+                  <p class="text-xs text-silver-400 mt-1">High-definition crowned LE emblem positioned proudly at center chest.</p>
+                </div>
+                <div class="bg-obsidian-900 border border-white/10 p-4">
+                  <div class="text-gold-400 font-display font-bold uppercase text-sm tracking-wider">Lightweight Pro Fabric</div>
+                  <p class="text-xs text-silver-400 mt-1">Breathable athletic micro-mesh built for extended LAN and online sessions.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- =============================================================== -->
+        <!-- SUB-TAB 3: PARTNERS                                             -->
+        <!-- =============================================================== -->
+        <div id="about-panel-partners" class="about-panel hidden">
+          <div class="bg-obsidian-850 border border-white/10 p-8 sm:p-12 clip-angle-md text-center max-w-4xl mx-auto relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-gold-500 to-transparent"></div>
+
+            <div class="w-16 h-16 mx-auto mb-6 rounded-full bg-gold-500/10 border border-gold-500/30 flex items-center justify-center text-gold-400">
+              <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+            </div>
+
+            <span class="inline-block text-xs font-display font-bold uppercase tracking-[0.25em] text-gold-400 mb-2">
+              Commercial & Brand Collaborations
+            </span>
+
+            <h2 class="font-condensed font-bold text-4xl sm:text-5xl text-white uppercase tracking-tight mb-4">
+              BUILDING THE NEXT <span class="text-gold-500">PARTNERSHIP</span>
+            </h2>
+
+            <p class="text-silver-300 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto mb-6">
+              Legacy Elites operates as an independent, player-driven esports organization and <strong class="text-white">does not currently have active commercial partners or sponsors</strong>.
+            </p>
+
+            <p class="text-silver-400 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto mb-8">
+              As our Counter-Strike 2 and Rocket League rosters continue competing across FACEIT and regional tournaments, we welcome forward-thinking brands, gaming peripheral manufacturers, tournament organizers, and community supporters interested in growing alongside an emerging Romanian esports organization.
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center gap-4">
+              <button
+                onclick="openPartnerModal()"
+                class="bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-display font-bold text-base uppercase tracking-wider px-8 py-3.5 clip-slant-btn transition-all"
+              >
+                Become Our First Partner
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER (USING EXACT USER TRANSPARENT LOGO FILE)                       -->
+  <!-- ===================================================================== -->
+  <footer class="bg-obsidian-950 border-t border-white/10 pt-14 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-10 border-b border-white/10">
+        <!-- Brand Column -->
+        <div class="md:col-span-5 space-y-4">
+          <a href="#home" onclick="navigateTo('home'); return false;" class="flex items-center gap-3">
+            <img
+              src="Legacy_Elites_new-removebg-preview.png"
+              alt="Legacy Elites Logo"
+              class="w-11 h-11 object-contain"
+            />
+            <div>
+              <div class="font-display font-bold text-2xl text-white tracking-wider">
+                LEGACY <span class="text-gold-500">ELITES</span>
+              </div>
+              <div class="text-[11px] uppercase tracking-[0.2em] text-silver-400">
+                Est. Summer 2026 • Romania
+              </div>
+            </div>
+          </a>
+          <p class="text-silver-400 text-sm max-w-sm leading-relaxed">
+            Competing with discipline and ambition in Counter-Strike 2 and Rocket League. Official rosters active on Steam and FACEIT.
+          </p>
+        </div>
+
+        <!-- Pages Navigation -->
+        <div class="md:col-span-3 space-y-3">
+          <h4 class="font-display font-bold text-base uppercase tracking-widest text-gold-400">Pages</h4>
+          <ul class="space-y-2 text-sm text-silver-400">
+            <li><a href="#home" onclick="navigateTo('home'); return false;" class="hover:text-white transition-colors">Home</a></li>
+            <li><a href="#news" onclick="navigateTo('news'); return false;" class="hover:text-white transition-colors">Organization News</a></li>
+            <li><a href="#teams" onclick="navigateTo('teams'); return false;" class="hover:text-white transition-colors">Teams & Rosters</a></li>
+            <li><a href="#about" onclick="navigateTo('about', 'history'); return false;" class="hover:text-white transition-colors">About Legacy Elites</a></li>
+          </ul>
+        </div>
+
+        <!-- Organization -->
+        <div class="md:col-span-4 space-y-3">
+          <h4 class="font-display font-bold text-base uppercase tracking-widest text-gold-400">Organization</h4>
+          <ul class="space-y-2 text-sm text-silver-400">
+            <li><a href="#about" onclick="navigateTo('about', 'history'); return false;" class="hover:text-white transition-colors">Our History & Milestones</a></li>
+            <li><a href="#about" onclick="navigateTo('about', 'kit'); return false;" class="hover:text-white transition-colors">Official 2026 Pro Kit</a></li>
+            <li><a href="#about" onclick="navigateTo('about', 'partners'); return false;" class="hover:text-white transition-colors">Partnerships & Inquiries</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-silver-400">
+        <p>© 2026 Legacy Elites Esports. All rights reserved.</p>
+        <p class="uppercase tracking-widest text-silver-400">
+          Forged in Romania <span class="text-gold-500">•</span> Built for Legacy
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- NEWS ARTICLE MODAL                                                    -->
+  <!-- ===================================================================== -->
+  <div id="newsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+    <div class="bg-obsidian-850 border border-gold-500/40 max-w-2xl w-full clip-angle-md p-6 sm:p-8 relative shadow-2xl">
+      <button onclick="closeNewsModal()" aria-label="Close Article" class="absolute top-4 right-4 w-9 h-9 bg-obsidian-950 border border-white/15 hover:border-gold-500 text-white flex items-center justify-center transition-colors">
+        ✕
+      </button>
+      <div id="modalCategory" class="text-xs font-display font-bold uppercase tracking-[0.2em] text-gold-400 mb-2"></div>
+      <h3 id="modalTitle" class="font-display font-bold text-2xl sm:text-3xl text-white leading-tight mb-4"></h3>
+      <div id="modalBody" class="text-silver-300 text-sm sm:text-base leading-relaxed space-y-4"></div>
+      <div class="mt-8 pt-4 border-t border-white/10 flex justify-end">
+        <button onclick="closeNewsModal()" class="bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-display font-bold uppercase tracking-wider text-sm px-6 py-2.5 clip-slant-btn">
+          Close Release
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- PARTNERSHIP INQUIRY MODAL                                             -->
+  <!-- ===================================================================== -->
+  <div id="partnerModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/85 backdrop-blur-sm p-4">
+    <div class="bg-obsidian-850 border border-gold-500/40 max-w-lg w-full clip-angle-md p-6 sm:p-8 relative shadow-2xl">
+      <button onclick="closePartnerModal()" aria-label="Close Form" class="absolute top-4 right-4 w-9 h-9 bg-obsidian-950 border border-white/15 hover:border-gold-500 text-white flex items-center justify-center transition-colors">
+        ✕
+      </button>
+      <div class="text-xs font-display font-bold uppercase tracking-[0.2em] text-gold-400 mb-1">
+        Partnership Desk
+      </div>
+      <h3 class="font-display font-bold text-3xl text-white uppercase mb-3">
+        Partner With Legacy Elites
+      </h3>
+      <p class="text-silver-400 text-sm mb-5">
+        Interested in sponsoring or collaborating with our Counter-Strike 2 and Rocket League squads? Leave a brief message below.
+      </p>
+      <form id="partnerForm" onsubmit="submitPartnerInquiry(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-silver-300 mb-1">Brand / Organization Name</label>
+          <input type="text" required placeholder="e.g. Nexus Gaming Gear" class="w-full bg-obsidian-950 border border-white/15 focus:border-gold-500 px-4 py-2.5 text-sm text-white outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-silver-300 mb-1">Contact Email</label>
+          <input type="email" required placeholder="partnerships@company.com" class="w-full bg-obsidian-950 border border-white/15 focus:border-gold-500 px-4 py-2.5 text-sm text-white outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-silver-300 mb-1">Collaboration Proposal</label>
+          <textarea rows="3" required placeholder="Tell us how you would like to work together..." class="w-full bg-obsidian-950 border border-white/15 focus:border-gold-500 px-4 py-2.5 text-sm text-white outline-none"></textarea>
+        </div>
+        <div id="partnerFeedback" class="hidden text-xs font-semibold text-gold-400 bg-gold-500/10 border border-gold-500/30 p-3">
+          Thank you! Your partnership inquiry has been recorded. You can also reach out directly via our official Steam Group or FACEIT team page.
+        </div>
+        <button type="submit" class="w-full bg-gold-500 hover:bg-gold-400 text-obsidian-950 font-display font-bold uppercase tracking-wider text-base py-3 clip-slant-btn transition-all">
+          Send Inquiry
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: MULTI-PAGE ROUTER, ROSTERS, TABS & MODALS                 -->
+  <!-- ===================================================================== -->
+  <script>
+    // 1. Multi-Page SPA Navigation (Separate Pages Instead of One Long Scroll)
+    function navigateTo(pageName, subTab = null) {
+      const validPages = ['home', 'news', 'teams', 'about'];
+      if (!validPages.includes(pageName)) pageName = 'home';
+
+      // Hide all pages
+      validPages.forEach(p => {
+        const el = document.getElementById(`page-${p}`);
+        if (el) el.classList.add('hidden');
+      });
+
+      // Show selected page
+      const targetPage = document.getElementById(`page-${pageName}`);
+      if (targetPage) {
+        targetPage.classList.remove('hidden');
+      }
+
+      // If navigating to About with a specific sub-tab ('history', 'kit', 'partners')
+      if (pageName === 'about' && subTab) {
+        switchAboutTab(subTab);
+      }
+
+      // Update active nav link highlight
+      document.querySelectorAll('.nav-link').forEach(link => {
+        link.classList.remove('text-gold-400', 'border-gold-500');
+        link.classList.add('text-silver-200', 'border-transparent');
+      });
+
+      const activeNavKey = (pageName === 'about' && subTab === 'kit') ? 'kit' : pageName;
+      const activeLink = document.querySelector(`.nav-link[data-nav="${activeNavKey}"]`);
+      if (activeLink) {
+        activeLink.classList.remove('text-silver-200', 'border-transparent');
+        activeLink.classList.add('text-gold-400', 'border-gold-500');
+      }
+
+      // Update URL hash cleanly without jumping
+      if (window.location.hash !== `#${pageName}`) {
+        history.replaceState(null, '', `#${pageName}`);
+      }
+
+      // Always scroll smoothly to top of the newly opened page
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 2. Official Rosters Data (All Romanian players, no tactical roles assigned)
+    const rosters = {
+      cs2: [
+        { name: 'Misulica', tag: 'LE // CS2' },
+        { name: 'Exmatricom', tag: 'LE // CS2' },
+        { name: 'Luca.23', tag: 'LE // CS2' },
+        { name: 'Gabi', tag: 'LE // CS2' },
+        { name: 'EgAirbus', tag: 'LE // CS2' }
+      ],
+      rl2: [
+        { name: 'Exmatricom', tag: 'LE // RL 2v2' },
+        { name: 'Gabi', tag: 'LE // RL 2v2' }
+      ],
+      rl3: [
+        { name: 'Exmatricom', tag: 'LE // RL 3v3' },
+        { name: 'Gabi', tag: 'LE // RL 3v3' },
+        { name: 'Misulica', tag: 'LE // RL 3v3' }
+      ]
+    };
+
+    // Romanian Flag SVG Badge
+    const romaniaFlagSVG = `
+      <svg class="w-5 h-3.5 rounded-[2px] shadow-sm shrink-0" viewBox="0 0 3 2" xmlns="http://www.w3.org/2000/svg">
+        <rect width="1" height="2" x="0" fill="#002B7F"/>
+        <rect width="1" height="2" x="1" fill="#FCD116"/>
+        <rect width="1" height="2" x="2" fill="#CE1126"/>
+      </svg>
+    `;
+
+    // Generic Default / No-Account Player Silhouette Avatar SVG
+    const defaultPlayerAvatarSVG = `
+      <div class="w-24 h-24 rounded-full bg-obsidian-900 border-2 border-white/15 group-hover:border-gold-500/70 flex items-center justify-center transition-colors duration-300 shadow-inner">
+        <svg class="w-12 h-12 text-silver-400 group-hover:text-gold-400 transition-colors duration-300" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 12c2.76 0 5-2.24 5-5s-2.24-5-5-5-5 2.24-5 5 2.24 5 5 5zm0 2c-3.33 0-10 1.67-10 5v2h20v-2c0-3.33-6.67-5-10-5z"/>
+        </svg>
+      </div>
+    `;
+
+    // Render Player Card With Generic Default User Avatar (No Team Crest)
+    function createPlayerCard(player) {
+      return `
+        <div class="player-card bg-obsidian-850 border border-white/10 clip-angle-sm overflow-hidden flex flex-col justify-between group">
+          <div class="relative h-48 bg-gradient-to-b from-obsidian-800 to-obsidian-950 geo-triangle-bg flex items-center justify-center p-6 border-b border-white/10 overflow-hidden">
+            <span class="absolute top-3 left-3 text-[10px] font-display font-bold uppercase tracking-widest text-gold-400 bg-obsidian-950/90 border border-gold-500/30 px-2.5 py-0.5">
+              ${player.tag}
+            </span>
+
+            ${defaultPlayerAvatarSVG}
+
+            <div class="absolute bottom-0 left-0 w-0 group-hover:w-full h-0.5 bg-gold-500 transition-all duration-300"></div>
+          </div>
+
+          <div class="p-5">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <h3 class="font-display font-bold text-2xl text-white group-hover:text-gold-400 transition-colors tracking-wide truncate">
+                ${player.name}
+              </h3>
+            </div>
+            <div class="flex items-center gap-2 text-xs font-medium text-silver-400 uppercase tracking-wider">
+              ${romaniaFlagSVG}
+              <span>Romania</span>
+              <span class="text-gold-500">•</span>
+              <span class="text-silver-300">Active Roster</span>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAllRosters() {
+      document.getElementById('grid-cs2').innerHTML = rosters.cs2.map(createPlayerCard).join('');
+      document.getElementById('grid-rl2').innerHTML = rosters.rl2.map(createPlayerCard).join('');
+      document.getElementById('grid-rl3').innerHTML = rosters.rl3.map(createPlayerCard).join('');
+    }
+
+    // Filter Teams by Division
+    function filterTeams(division) {
+      const blocks = {
+        cs2: document.getElementById('division-cs2'),
+        rl2: document.getElementById('division-rl2'),
+        rl3: document.getElementById('division-rl3')
+      };
+
+      document.querySelectorAll('.team-filter-btn').forEach(btn => {
+        btn.classList.remove('bg-gold-500', 'text-obsidian-950');
+        btn.classList.add('bg-obsidian-800', 'text-silver-200', 'border', 'border-white/10');
+      });
+
+      const activeBtn = document.getElementById(`tab-${division}`);
+      if (activeBtn) {
+        activeBtn.classList.remove('bg-obsidian-800', 'text-silver-200', 'border', 'border-white/10');
+        activeBtn.classList.add('bg-gold-500', 'text-obsidian-950');
+      }
+
+      if (division === 'all') {
+        Object.values(blocks).forEach(el => el.classList.remove('hidden'));
+      } else {
+        Object.entries(blocks).forEach(([key, el]) => {
+          if (key === division) el.classList.remove('hidden');
+          else el.classList.add('hidden');
+        });
+      }
+    }
+
+    // About Sub-Tabs (History, Kit, Partners)
+    function switchAboutTab(tabName) {
+      document.querySelectorAll('.about-panel').forEach(panel => panel.classList.add('hidden'));
+      document.querySelectorAll('.about-tab-btn').forEach(btn => {
+        btn.classList.remove('bg-gold-500', 'text-obsidian-950');
+        btn.classList.add('text-silver-300');
+      });
+
+      const targetPanel = document.getElementById(`about-panel-${tabName}`);
+      const targetBtn = document.getElementById(`about-btn-${tabName}`);
+      if (targetPanel) targetPanel.classList.remove('hidden');
+      if (targetBtn) {
+        targetBtn.classList.remove('text-silver-300');
+        targetBtn.classList.add('bg-gold-500', 'text-obsidian-950');
+      }
+    }
+
+    // News Modal Content Data (FACEIT updated to December 2026)
+    const newsArticles = [
+      {
+        category: 'December 2026 • Competitive Operations',
+        title: 'Legacy Elites Officially Registers on FACEIT in December 2026 to Enter Structured Competitive Circuits',
+        body: `
+          <p>Legacy Elites is proud to announce that in <strong>December 2026</strong>, our organization officially registered its team on <strong>FACEIT</strong>, marking a major step forward in our competitive roadmap.</p>
+          <p>Following the launch of our official Steam community group in September 2026, registering on FACEIT enables our Counter-Strike 2 roster—Misulica, Exmatricom, Luca.23, Gabi, and EgAirbus—to enter verified qualifiers, competitive ladders, and upcoming tournaments.</p>
+          <p>This milestone reflects our ongoing dedication to disciplined practice, tournament readiness, and representing Romanian amateur esports on a larger stage.</p>
+        `
+      },
+      {
+        category: 'Summer 2026 • Counter-Strike 2',
+        title: 'Quantum League Group Stage Campaign Marks Our CS2 Competitive Debut',
+        body: `
+          <p>Founded in the summer of 2026, Legacy Elites wasted no time stepping into official competition. Our five-player Romanian Counter-Strike 2 lineup entered the <strong>Quantum League</strong> and competed throughout the tournament's group stages.</p>
+          <p>Competing in official group-stage matches provided our roster with invaluable tournament synergy, map-pool discipline, and the competitive foundation driving our FACEIT campaign.</p>
+        `
+      },
+      {
+        category: 'Summer 2026 • Rocket League',
+        title: 'Legacy Elites Expands Into Rocket League With 2v2 & 3v3 Rosters',
+        body: `
+          <p>Shortly after launching our Counter-Strike 2 division, Legacy Elites broadened its competitive horizons by establishing two dedicated <strong>Rocket League</strong> rosters.</p>
+          <p>Our 2v2 duo (Exmatricom & Gabi) and 3v3 standard trio (Exmatricom, Gabi & Misulica) actively represent Legacy Elites in local and regional Rocket League tournaments under the gold-and-black crest.</p>
+        `
+      },
+      {
+        category: 'September 2026 • Community',
+        title: 'Official Legacy Elites Steam Group Launched for Supporters',
+        body: `
+          <p>In <strong>September 2026</strong>, Legacy Elites launched its official <strong>Steam Group</strong>, creating a central hub for players and supporters following our journey.</p>
+          <p>The Steam group serves as our primary community rallying point ahead of tournament matches, scrimmages, and official FACEIT brackets.</p>
+        `
+      }
+    ];
+
+    function openNewsModal(index) {
+      const article = newsArticles[index];
+      if (!article) return;
+      document.getElementById('modalCategory').textContent = article.category;
+      document.getElementById('modalTitle').textContent = article.title;
+      document.getElementById('modalBody').innerHTML = article.body;
+      const modal = document.getElementById('newsModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeNewsModal() {
+      const modal = document.getElementById('newsModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openPartnerModal() {
+      document.getElementById('partnerFeedback').classList.add('hidden');
+      const modal = document.getElementById('partnerModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closePartnerModal() {
+      const modal = document.getElementById('partnerModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function submitPartnerInquiry(event) {
+      event.preventDefault();
+      document.getElementById('partnerFeedback').classList.remove('hidden');
+      event.target.reset();
+    }
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    function closeMobileMenu() {
+      mobileMenu.classList.add('hidden');
+    }
+
+    // Close modals on Escape key or backdrop click
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeNewsModal();
+        closePartnerModal();
+      }
+    });
+    document.getElementById('newsModal').addEventListener('click', (e) => {
+      if (e.target.id === 'newsModal') closeNewsModal();
+    });
+    document.getElementById('partnerModal').addEventListener('click', (e) => {
+      if (e.target.id === 'partnerModal') closePartnerModal();
+    });
+
+    // Initialize Rosters & Open Requested Hash Page on Load
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAllRosters();
+      const initialHash = window.location.hash.replace('#', '');
+      if (['home', 'news', 'teams', 'about'].includes(initialHash)) {
+        navigateTo(initialHash);
+      } else {
+        navigateTo('home');
+      }
+    });
+  </script>
+</body>
+</html>
